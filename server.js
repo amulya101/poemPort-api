@@ -8,7 +8,8 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(helmet());
-app.use(cors({ origin: process.env.ALLOWED_ORIGIN }));
+const allowedOrigins = (process.env.ALLOWED_ORIGIN || '').split(',').map(o => o.trim());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Health check
